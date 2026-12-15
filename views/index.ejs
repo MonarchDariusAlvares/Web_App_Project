@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <main class="home">
+
+        <section class="hero">
+
+            <h1>Explore the Periodic Table</h1>
+
+            <p>
+                Explore the elements, discover their properties,
+                compare them and visualise interesting patterns
+                in the data.
+            </p>
+
+            <a href="/elements" class="primary-button">
+                Explore Elements
+            </a>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature-card">
+
+                <h2>Periodic Table</h2>
+
+                <p>
+                    Explore all 118 elements through an
+                    interactive periodic table.
+                </p>
+
+                <a href="/elements">
+                    View Elements
+                </a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h2>Compare Elements</h2>
+
+                <p>
+                    Select two elements and compare their
+                    scientific properties side-by-side.
+                </p>
+
+                <a href="/compare">
+                    Compare
+                </a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h2>Statistics</h2>
+
+                <p>
+                    Explore patterns in the elements using
+                    interactive charts and visualisations.
+                </p>
+
+                <a href="/statistics">
+                    View Statistics
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

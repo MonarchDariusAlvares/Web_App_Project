@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+	<%- include("partials/nav") %>
+    <h1>Element Statistics</h1>
+
+    <h2>Elements by Category</h2>
+
+	<div class="chart-container">
+		<canvas id="categoryChart"></canvas>
+	</div>
+	<script>
+    const categoryLabels = [
+        <% categoryStats.forEach(stat => { %>
+            "<%= stat._id %>",
+        <% }) %>
+    ];
+
+    const categoryValues = [
+        <% categoryStats.forEach(stat => { %>
+            <%= stat.count %>,
+        <% }) %>
+    ];
+	
+	const stateLabels = [
+		<% stateStats.forEach(stat => { %>
+			"<%= stat._id %>",
+		<% }) %>
+	];
+
+	const stateValues = [
+		<% stateStats.forEach(stat => { %>
+			<%= stat.count %>,
+		<% }) %>
+	];
+	
+	const discoveryLabels = [
+			<% discoveryStats.forEach(stat => { %>
+				"<%= stat._id %>",
+			<% }) %>
+		];
+
+	const discoveryValues = [
+		<% discoveryStats.forEach(stat => { %>
+			<%= stat.count %>,
+		<% }) %>
+	];
+	
+	const massLabels = [
+        <% massStats.forEach(element => { %>
+            "<%= element.symbol %>",
+        <% }) %>
+    ];
+
+    const massValues = [
+        <% massStats.forEach(element => { %>
+            <%= element.atomicMass %>,
+        <% }) %>
+    ];
+	</script>
+	
+	<script>
+		const ctx = document.getElementById("categoryChart");
+
+		new Chart(ctx, {
+			type: "bar",
+
+			data: {
+				labels: categoryLabels,
+
+				datasets: [
+					{
+						label: "Number of Elements",
+						data: categoryValues
+					}
+				]
+			},
+
+			options: {
+				responsive: true,
+
+				plugins: {
+					legend: {
+						display: false
+					}
+				},
+
+				scales: {
+					y: {
+						beginAtZero: true
+					}
+				}
+			}
+		});
+	</script>
+	
+    <h2>Elements by State</h2>
+
+	<div class="chart-container">
+		<canvas id="stateChart"></canvas>
+	</div>
+
+	<script>
+		const stateCtx =
+			document.getElementById("stateChart");
+
+		new Chart(stateCtx, {
+			type: "doughnut",
+
+			data: {
+				labels: stateLabels,
+
+				datasets: [
+					{
+						label: "Number of Elements",
+						data: stateValues
+					}
+				]
+			},
+
+			options: {
+				responsive: true
+			}
+		});
+	</script>
+    <br>
+	<h2>Elements by Discovery Year</h2>
+
+	<div class="chart-container">
+		<canvas id="discoveryChart"></canvas>
+	</div>
+
+	<script>
+		const discoveryCtx =
+			document.getElementById("discoveryChart");
+
+		new Chart(discoveryCtx, {
+			type: "line",
+
+			data: {
+				labels: discoveryLabels,
+
+				datasets: [
+					{
+						label: "Elements Discovered",
+						data: discoveryValues
+					}
+				]
+			},
+
+			options: {
+				responsive: true,
+
+				scales: {
+					x: {
+						title: {
+							display: true,
+							text: "Discovery Year"
+						}
+					},
+
+					y: {
+						beginAtZero: true,
+						title: {
+							display: true,
+							text: "Number of Elements"
+						}
+					}
+				}
+			}
+		});
+	</script>
+	
+	<h2>Atomic Mass Across the Periodic Table</h2>
+
+<div class="chart-container">
+    <canvas id="massChart"></canvas>
+</div>
+
+	<script>
+		const massCtx =
+			document.getElementById("massChart");
+
+		new Chart(massCtx, {
+			type: "line",
+
+			data: {
+				labels: massLabels,
+
+				datasets: [
+					{
+						label: "Atomic Mass",
+						data: massValues,
+						tension: 0.2
+					}
+				]
+			},
+
+			options: {
+				responsive: true,
+
+				scales: {
+					x: {
+						title: {
+							display: true,
+							text: "Element"
+						}
+					},
+
+					y: {
+						beginAtZero: true,
+						title: {
+							display: true,
+							text: "Atomic Mass"
+						}
+					}
+				}
+			}
+		});
+	</script>
+    <a href="/elements">
+        Back to Elements
+    </a>
+
+</body>
+
+</html>

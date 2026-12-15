@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compare Elements</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+	
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+	<%- include("partials/nav") %>
+    <h1>Compare Elements</h1>
+
+    <form action="/compare" method="GET">
+
+        <label for="element1">
+            First Element:
+        </label>
+
+        <select name="element1" id="element1" required>
+
+            <option value="">
+                Select an element
+            </option>
+
+            <% elements.forEach(element => { %>
+
+                <option
+                    value="<%= element.atomicNumber %>"
+                    <%= selected1 == element.atomicNumber ? "selected" : "" %>
+                >
+                    <%= element.name %> (<%= element.symbol %>)
+                </option>
+
+            <% }) %>
+
+        </select>
+
+
+        <br><br>
+
+
+        <label for="element2">
+            Second Element:
+        </label>
+
+        <select name="element2" id="element2" required>
+
+            <option value="">
+                Select an element
+            </option>
+
+            <% elements.forEach(element => { %>
+
+                <option
+                    value="<%= element.atomicNumber %>"
+                    <%= selected2 == element.atomicNumber ? "selected" : "" %>
+                >
+                    <%= element.name %> (<%= element.symbol %>)
+                </option>
+
+            <% }) %>
+
+        </select>
+
+
+        <br><br>
+
+        <button type="submit">
+            Compare
+        </button>
+
+    </form>
+
+
+    <% if (element1 && element2) { %>
+
+        <hr>
+
+        <h2>
+            <%= element1.name %>
+            vs
+            <%= element2.name %>
+        </h2>
+
+        <table class="comparison-table">
+
+            <tr>
+                <th>Property</th>
+                <th><%= element1.name %></th>
+                <th><%= element2.name %></th>
+            </tr>
+
+            <tr>
+                <td>Atomic Number</td>
+                <td><%= element1.atomicNumber %></td>
+                <td><%= element2.atomicNumber %></td>
+            </tr>
+
+            <tr>
+                <td>Atomic Mass</td>
+                <td><%= element1.atomicMass %></td>
+                <td><%= element2.atomicMass %></td>
+            </tr>
+
+            <tr>
+                <td>Category</td>
+                <td><%= element1.category %></td>
+                <td><%= element2.category %></td>
+            </tr>
+
+            <tr>
+                <td>State</td>
+                <td><%= element1.state %></td>
+                <td><%= element2.state %></td>
+            </tr>
+
+            <tr>
+                <td>Density</td>
+                <td><%= element1.density ?? "Unknown" %></td>
+                <td><%= element2.density ?? "Unknown" %></td>
+            </tr>
+
+            <tr>
+                <td>Melting Point</td>
+                <td><%= element1.meltingPoint ?? "Unknown" %></td>
+                <td><%= element2.meltingPoint ?? "Unknown" %></td>
+            </tr>
+
+            <tr>
+                <td>Boiling Point</td>
+                <td><%= element1.boilingPoint ?? "Unknown" %></td>
+                <td><%= element2.boilingPoint ?? "Unknown" %></td>
+            </tr>
+
+            <tr>
+                <td>Discovery Year</td>
+                <td><%= element1.discoveryYear ?? "Unknown" %></td>
+                <td><%= element2.discoveryYear ?? "Unknown" %></td>
+            </tr>
+
+        </table>
+		<h2>Visual Comparison</h2>
+
+		<div class="chart-container">
+			<canvas id="comparisonChart"></canvas>
+		</div>
+		<script>
+		const element1Name = "<%= element1.name %>";
+		const element2Name = "<%= element2.name %>";
+
+		const comparisonLabels = [
+			"Atomic Mass",
+			"Density",
+			"Melting Point",
+			"Boiling Point"
+		];
+
+		const element1Values = [
+			<%= element1.atomicMass %>,
+			<%= element1.density ?? 0 %>,
+			<%= element1.meltingPoint ?? 0 %>,
+			<%= element1.boilingPoint ?? 0 %>
+		];
+
+		const element2Values = [
+			<%= element2.atomicMass %>,
+			<%= element2.density ?? 0 %>,
+			<%= element2.meltingPoint ?? 0 %>,
+			<%= element2.boilingPoint ?? 0 %>
+		];
+
+		const comparisonCtx =
+			document.getElementById("comparisonChart");
+
+		new Chart(comparisonCtx, {
+			type: "bar",
+
+			data: {
+				labels: comparisonLabels,
+
+				datasets: [
+					{
+						label: element1Name,
+						data: element1Values
+					},
+
+					{
+						label: element2Name,
+						data: element2Values
+					}
+				]
+			},
+
+			options: {
+				responsive: true,
+
+				scales: {
+					y: {
+						beginAtZero: true
+					}
+				}
+			}
+		});
+	</script>
+    <% } %>
+
+
+    <br>
+
+    <a href="/elements">
+        Back to Elements
+    </a>
+
+</body>
+
+</html>

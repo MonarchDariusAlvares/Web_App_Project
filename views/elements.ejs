@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<%- include("partials/nav") %>
+	
+    <h1>Periodic Table</h1>
+	<form action="/elements" method="GET" class="search-form">
+
+		<input
+			type="text"
+			name="search"
+			placeholder="Search by name, symbol or atomic number..."
+			value="<%= search || '' %>"
+		>
+
+		<select name="category">
+
+			<option value="">All Categories</option>
+
+			<option value="Alkali Metal"
+				<%= category === "Alkali Metal" ? "selected" : "" %>>
+				Alkali Metal
+			</option>
+
+			<option value="Alkaline Earth Metal"
+				<%= category === "Alkaline Earth Metal" ? "selected" : "" %>>
+				Alkaline Earth Metal
+			</option>
+
+			<option value="Transition Metal"
+				<%= category === "Transition Metal" ? "selected" : "" %>>
+				Transition Metal
+			</option>
+
+			<option value="Post-transition Metal"
+				<%= category === "Post-transition Metal" ? "selected" : "" %>>
+				Post-transition Metal
+			</option>
+
+			<option value="Metalloid"
+				<%= category === "Metalloid" ? "selected" : "" %>>
+				Metalloid
+			</option>
+
+			<option value="Nonmetal"
+				<%= category === "Nonmetal" ? "selected" : "" %>>
+				Nonmetal
+			</option>
+
+			<option value="Halogen"
+				<%= category === "Halogen" ? "selected" : "" %>>
+				Halogen
+			</option>
+
+			<option value="Noble Gas"
+				<%= category === "Noble Gas" ? "selected" : "" %>>
+				Noble Gas
+			</option>
+
+			<option value="Lanthanide"
+				<%= category === "Lanthanide" ? "selected" : "" %>>
+				Lanthanide
+			</option>
+
+			<option value="Actinide"
+				<%= category === "Actinide" ? "selected" : "" %>>
+				Actinide
+			</option>
+
+		</select>
+
+		<button type="submit">Search</button>
+
+	</form>
+	<div class="legend">
+
+		<div class="legend-item">
+			<span class="legend-colour alkali-metal"></span>
+			Alkali Metal
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour alkaline-earth-metal"></span>
+			Alkaline Earth Metal
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour transition-metal"></span>
+			Transition Metal
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour post-transition-metal"></span>
+			Post-transition Metal
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour metalloid"></span>
+			Metalloid
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour nonmetal"></span>
+			Nonmetal
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour halogen"></span>
+			Halogen
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour noble-gas"></span>
+			Noble Gas
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour lanthanide"></span>
+			Lanthanide
+		</div>
+
+		<div class="legend-item">
+			<span class="legend-colour actinide"></span>
+			Actinide
+		</div>
+
+	</div>
+	
+	<div id="element-info">
+		<h2>Element Information</h2>
+		<p>Hover over an element to see its information.</p>
+	</div>
+	
+	<div class="periodic-table">
+
+		<% elements.forEach(element => { %>
+
+			<% if (element.atomicNumber !== 58 &&
+				   element.atomicNumber !== 59 &&
+				   element.atomicNumber !== 60 &&
+				   element.atomicNumber !== 61 &&
+				   element.atomicNumber !== 62 &&
+				   element.atomicNumber !== 63 &&
+				   element.atomicNumber !== 64 &&
+				   element.atomicNumber !== 65 &&
+				   element.atomicNumber !== 66 &&
+				   element.atomicNumber !== 67 &&
+				   element.atomicNumber !== 68 &&
+				   element.atomicNumber !== 69 &&
+				   element.atomicNumber !== 70 &&
+				   element.atomicNumber !== 71 &&
+				   element.atomicNumber !== 90 &&
+				   element.atomicNumber !== 91 &&
+				   element.atomicNumber !== 92 &&
+				   element.atomicNumber !== 93 &&
+				   element.atomicNumber !== 94 &&
+				   element.atomicNumber !== 95 &&
+				   element.atomicNumber !== 96 &&
+				   element.atomicNumber !== 97 &&
+				   element.atomicNumber !== 98 &&
+				   element.atomicNumber !== 99 &&
+				   element.atomicNumber !== 100 &&
+				   element.atomicNumber !== 101 &&
+				   element.atomicNumber !== 102 &&
+				   element.atomicNumber !== 103) { %>
+
+				<a
+					href="/elements/<%= element.atomicNumber %>"
+					class="element <%= element.category.toLowerCase().replace(/ /g, '-') %>"
+					style="grid-column: <%= element.group %>;
+						   grid-row: <%= element.period %>;"
+
+					data-name="<%= element.name %>"
+					data-symbol="<%= element.symbol %>"
+					data-atomic-number="<%= element.atomicNumber %>"
+					data-category="<%= element.category %>"
+					data-state="<%= element.state %>"
+				>
+
+					<span class="atomic-number">
+						<%= element.atomicNumber %>
+					</span>
+
+					<strong class="symbol">
+						<%= element.symbol %>
+					</strong>
+
+					<span class="name">
+						<%= element.name %>
+					</span>
+
+				</a>
+
+			<% } %>
+
+		<% }) %>
+
+	</div>
+	<h2>Lanthanides</h2>
+
+	<div class="special-row">
+
+		<% elements.forEach(element => { %>
+
+			<% if (element.atomicNumber >= 58 &&
+				   element.atomicNumber <= 71) { %>
+
+				<a
+					href="/elements/<%= element.atomicNumber %>"
+					class="element <%= element.category.toLowerCase().replace(/ /g, '-') %>"
+				>
+
+					<span class="atomic-number">
+						<%= element.atomicNumber %>
+					</span>
+
+					<strong class="symbol">
+						<%= element.symbol %>
+					</strong>
+
+					<span class="name">
+						<%= element.name %>
+					</span>
+
+				</a>
+
+			<% } %>
+
+		<% }) %>
+
+	</div>
+
+
+	<h2>Actinides</h2>
+
+	<div class="special-row">
+
+		<% elements.forEach(element => { %>
+
+			<% if (element.atomicNumber >= 90 &&
+				   element.atomicNumber <= 103) { %>
+
+				<a
+					href="/elements/<%= element.atomicNumber %>"
+					class="element <%= element.category.toLowerCase().replace(/ /g, '-') %>"
+				>
+
+					<span class="atomic-number">
+						<%= element.atomicNumber %>
+					</span>
+
+					<strong class="symbol">
+						<%= element.symbol %>
+					</strong>
+
+					<span class="name">
+						<%= element.name %>
+					</span>
+
+				</a>
+
+			<% } %>
+
+		<% }) %>
+
+	</div>
+	
+	<script src="/js/periodicTable.js"></script>
+</body>
+
+</html>
